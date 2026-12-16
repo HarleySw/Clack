@@ -1,15 +1,29 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(Clack
+project(clack
   VERSION 0.0.1
   DESCRIPTION "Machanical keyboard sound simulator"
   LANGUAGES C)
 
-add_executable(Clack
-  src/main.c)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-target_compile_features(Clack PRIVATE c_std_17)
+find_package(Threads REQUIRED)
 
-target_include_directories(Clack
+add_executable(clack
+  src/clack.c
+  src/audio.c)
+
+target_compile_features(clack PRIVATE c_std_17)
+
+target_include_directories(clack
   PRIVATE
-    ${PROJECT_SOURCE_DIR}/src)
+    ${PROJECT_SOURCE_DIR}/third_party/miniaudio)
+
+target_link_libraries(clack
+  PRIVATE
+    Threads::Threads
+    m
+    ${CMAKE_DL_LIBS})
+
+file(COPY ${PROJECT_SOURCE_DIR}/assets
+  DESTINATION ${PROJECT_BINARY_DIR})
