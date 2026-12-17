@@ -11,14 +11,19 @@ find_package(Threads REQUIRED)
 
 add_executable(clack
   src/clack.c
-  src/audio.c)
-
-target_compile_features(clack PRIVATE c_std_17)
+  src/audio.c
+  src/keyboard.c)
 
 target_include_directories(clack
   PRIVATE
-    ${PROJECT_SOURCE_DIR}/third_party
     ${PROJECT_SOURCE_DIR}/include)
+
+target_include_directories(clack
+  SYSTEM PRIVATE
+    ${PROJECT_SOURCE_DIR}/third_party)
+
+target_compile_features(clack PRIVATE c_std_17)
+target_compile_options(clack PRIVATE -Wall -Wextra -Wpedantic)
 
 target_link_libraries(clack
   PRIVATE
@@ -37,3 +42,11 @@ install(TARGETS clack
 
 install(DIRECTORY ${PROJECT_SOURCE_DIR}/assets
   DESTINATION ${CMAKE_INSTALL_DATADIR})
+
+set(CPACK_GENERATOR "RPM")
+set(CPACK_PACKAGE_NAME "${PROJECT_NAME}")
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "${PROJECT_DESCRIPTION}")
+set(CPACK_RPM_PACKAGE_LICENSE "MIT")
+set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+include(CPack)
