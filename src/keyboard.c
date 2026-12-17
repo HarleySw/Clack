@@ -9,7 +9,8 @@
 
 #include "clack/keyboard.h"
 
-int is_keyboard(int fd) {
+static int
+is_keyboard(int fd) {
     unsigned long evbits[NBITS(EV_CNT)];
     unsigned long keybits[NBITS(KEY_CNT)];
 
@@ -32,15 +33,16 @@ int is_keyboard(int fd) {
         && TEST_BIT(KEY_ENTER, keybits);
 }
 
-
-void find_keyboards() {
+int
+find_keyboards(keyboard_list_t *out) {
     DIR *dir = opendir("/dev/input");
     if (dir == NULL) {
         perror("opendir /dev/input");
-        return;
+        return 0;
     }
 
-    char path[256];
+    char path[270];
+    int count = 0;
 
     struct dirent *entry;
     while ((entry = readdir(dir)) != NULL) {
@@ -54,11 +56,25 @@ void find_keyboards() {
             continue;
         }
 
-        if (is_keyboard(fd))
-            printf("%s is keyboard\n", path);
-
-        close(fd);
+        if (is_keyboard(fd)) {
+            char name[64] = "Unknown";
+            ioctl(fd, EVIOCGNAME(sizeof name), name);
+            snprintf(out->list[count].path, sizeof out->list[count].path, "%s", path);
+            snprintf(out->list[count].name, sizeof out->list[count].path, "%s", name);
+            out->list[count++].fd = fd;
+        }
     }
 
     closedir(dir);
+
+    out->count = count;
+    return count;
+}
+
+void
+free_keyboard_list(keyboard_list_t *kb_list) {
+    if (kb_list == NULL) return;
+    for (int i = 0; i < kb_list->count; i++) {
+        close(kb_list[i].list->fd);
+    }
 }
