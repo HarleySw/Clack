@@ -1,0 +1,28 @@
+BasedOnStyle: LLVM
+
+# 2. Thụt lề & Khoảng trắng (4 spaces là chuẩn phổ biến nhất)
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+
+# 3. Giới hạn độ dài 1 dòng (80, 100 hoặc 120 ký tự)
+ColumnLimit: 100
+
+# 4. Vị trí dấu ngoặc nhọn { }
+# Attach: cùng dòng (K&R) | Linux: xuống dòng với hàm | Allman: luôn xuống dòng
+BreakBeforeBraces: Linux
+
+# 5. Vị trí dấu sao * của con trỏ và & của tham chiếu
+# Right: int *p | Left: int* p | Middle: int * p
+PointerAlignment: Right
+
+# 6. Căn thẳng hàng (Align) cho đẹp mắt
+AlignEscapedNewlines: Left       # Căn thẳng dấu \ trong #define
+AlignTrailingComments: true      # Căn thẳng hàng comment // ở cuối dòng
+
+# 7. Sắp xếp thư viện #include theo bảng chữ cái
+SortIncludes: true
+
+# 8. Cho phép viết hàm/if ngắn trên 1 dòng
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never

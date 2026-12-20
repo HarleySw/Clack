@@ -10,7 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(Threads REQUIRED)
 
 add_executable(clack
-  src/clack.c
+  src/main.c
   src/audio.c
   src/keyboard.c)
 

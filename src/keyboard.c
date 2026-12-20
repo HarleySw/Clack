@@ -1,16 +1,16 @@
-#include <linux/input.h>
-#include <sys/ioctl.h>
 #include <dirent.h>
 #include <fcntl.h>
+#include <linux/input-event-codes.h>
+#include <linux/input.h>
 #include <stdio.h>
 #include <string.h>
-#include <linux/input-event-codes.h>
+#include <sys/ioctl.h>
 #include <unistd.h>
 
-#include "clack/keyboard.h"
+#include "keyboard.h"
 
-static int
-is_keyboard(int fd) {
+static int is_keyboard(int fd)
+{
     unsigned long evbits[NBITS(EV_CNT)];
     unsigned long keybits[NBITS(KEY_CNT)];
 
@@ -25,24 +25,20 @@ is_keyboard(int fd) {
         return 0;
     }
 
-    return TEST_BIT(KEY_A, keybits)
-        && TEST_BIT(KEY_B, keybits)
-        && TEST_BIT(KEY_Y, keybits)
-        && TEST_BIT(KEY_Z, keybits)
-        && TEST_BIT(KEY_SPACE, keybits)
-        && TEST_BIT(KEY_ENTER, keybits);
+    return TEST_BIT(KEY_A, keybits) && TEST_BIT(KEY_B, keybits) && TEST_BIT(KEY_Y, keybits) &&
+           TEST_BIT(KEY_Z, keybits) && TEST_BIT(KEY_SPACE, keybits) && TEST_BIT(KEY_ENTER, keybits);
 }
 
-int
-find_keyboards(keyboard_list_t *out) {
+int find_keyboards(keyboard_list_t *out)
+{
     DIR *dir = opendir("/dev/input");
     if (dir == NULL) {
         perror("opendir /dev/input");
         return 0;
     }
 
-    char path[270];
     int count = 0;
+    char path[270];
 
     struct dirent *entry;
     while ((entry = readdir(dir)) != NULL) {
@@ -71,9 +67,10 @@ find_keyboards(keyboard_list_t *out) {
     return count;
 }
 
-void
-free_keyboard_list(keyboard_list_t *kb_list) {
-    if (kb_list == NULL) return;
+void free_keyboard_list(keyboard_list_t *kb_list)
+{
+    if (kb_list == NULL)
+        return;
     for (int i = 0; i < kb_list->count; i++) {
         close(kb_list[i].list->fd);
     }
