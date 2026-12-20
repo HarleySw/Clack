@@ -3,8 +3,8 @@
 #include "miniaudio/miniaudio.h"
 #include <stddef.h>
 
-#define SOUND_POOL_SIZE 2
-#define MAX_SOUNDS 32
+#define SOUND_POOL_SIZE 4
+#define MAX_SOUNDS 16
 
 typedef struct {
     ma_sound sounds[SOUND_POOL_SIZE];

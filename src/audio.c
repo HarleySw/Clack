@@ -87,7 +87,7 @@ int audio_init(audio_t *audio, const char *sound_name)
     if (ma_engine_init(NULL, &audio->engine) != MA_SUCCESS) {
         return 0;
     }
-    ma_engine_set_volume(&audio->engine, 1.5f);
+    ma_engine_set_volume(&audio->engine, 1.0f);
 
     audio->count = 0;
     audio->last_idx = -1;
@@ -140,8 +140,6 @@ void audio_random_play(audio_t *audio)
     int index;
     while ((index = rand() % audio->count) == audio->last_idx && audio->count > 1)
         ;
-
-    printf("%d\n", index);
 
     sound_pool_t *pool = &audio->pools[index];
     audio->last_idx = index;
