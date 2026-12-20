@@ -27,6 +27,20 @@ cmake --preset debug
 cmake --build --preset debug
 ```
 
+### Local install (`~/.local`)
+
+```bash
+cmake --preset install
+cmake --build --preset install
+cmake --install build-install
+```
+
+To uninstall:
+
+```bash
+xargs rm -f < build-install/install_manifest.txt
+```
+
 ### Build RPM package (Release)
 
 ```bash

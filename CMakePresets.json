@@ -9,6 +9,14 @@
       }
     },
     {
+      "name": "install",
+      "binaryDir": "${sourceDir}/build-install",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_INSTALL_PREFIX": "$env{HOME}/.local"
+      }
+    },
+    {
       "name": "release",
       "binaryDir": "${sourceDir}/build-rpm",
       "cacheVariables": {
@@ -21,6 +29,10 @@
     {
       "name": "debug",
       "configurePreset": "debug"
+    },
+    {
+      "name": "install",
+      "configurePreset": "install"
     },
     {
       "name": "release",
