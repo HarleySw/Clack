@@ -87,7 +87,7 @@ int audio_init(audio_t *audio, const char *sound_name)
     if (ma_engine_init(NULL, &audio->engine) != MA_SUCCESS) {
         return 0;
     }
-    ma_engine_set_volume(&audio->engine, 2.0f);
+    ma_engine_set_volume(&audio->engine, 1.5f);
 
     audio->count = 0;
     audio->last_idx = -1;

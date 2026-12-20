@@ -15,7 +15,7 @@ int main(void) {
     srand(time(NULL));
 
     audio_t audio = {0};
-    if (!audio_init(&audio, "akko_lavenders")) {
+    if (!audio_init(&audio, "osu")) {
         printf("error init audio\n");
         return 1;
     }
