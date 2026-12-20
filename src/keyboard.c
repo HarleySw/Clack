@@ -56,8 +56,10 @@ int find_keyboards(keyboard_list_t *out)
             char name[64] = "Unknown";
             ioctl(fd, EVIOCGNAME(sizeof name), name);
             snprintf(out->list[count].path, sizeof out->list[count].path, "%s", path);
-            snprintf(out->list[count].name, sizeof out->list[count].path, "%s", name);
+            snprintf(out->list[count].name, sizeof out->list[count].name, "%s", name);
             out->list[count++].fd = fd;
+        } else {
+            close(fd);
         }
     }
 
@@ -72,6 +74,6 @@ void free_keyboard_list(keyboard_list_t *kb_list)
     if (kb_list == NULL)
         return;
     for (int i = 0; i < kb_list->count; i++) {
-        close(kb_list[i].list->fd);
+        close(kb_list->list[i].fd);
     }
 }
