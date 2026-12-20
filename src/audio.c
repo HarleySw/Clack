@@ -27,7 +27,7 @@ static const char *get_assets_dir(void)
 static int has_wav_ext(const char *file_name)
 {
     const char *dot = strrchr(file_name, '.');
-    return strcmp(dot, ".wav") == 0;
+    return dot != NULL && strcmp(dot, ".wav") == 0;
 }
 
 int sound_pool_init(sound_pool_t *pool, ma_engine *engine, const char *path)
@@ -84,13 +84,11 @@ int audio_init(audio_t *audio, const char *sound_name)
         return 0;
     }
 
-    ma_engine engine;
-    if (ma_engine_init(NULL, &engine) != MA_SUCCESS) {
+    if (ma_engine_init(NULL, &audio->engine) != MA_SUCCESS) {
         return 0;
     }
-    ma_engine_set_volume(&engine, 1.5f);
+    ma_engine_set_volume(&audio->engine, 2.0f);
 
-    audio->engine = engine;
     audio->count = 0;
     audio->last_idx = -1;
 
@@ -139,13 +137,13 @@ void audio_random_play(audio_t *audio)
         return;
     }
 
-    int index = rand() % audio->count;
-    while ((index = rand() % audio->count) == audio->last_idx)
+    int index;
+    while ((index = rand() % audio->count) == audio->last_idx && audio->count > 1)
         ;
 
     printf("%d\n", index);
 
-    sound_pool_t pool = audio->pools[index];
+    sound_pool_t *pool = &audio->pools[index];
     audio->last_idx = index;
-    sound_pool_play(&pool);
+    sound_pool_play(pool);
 }
