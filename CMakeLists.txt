@@ -37,6 +37,14 @@ target_compile_definitions(clack
   PRIVATE
     CLACK_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/clack/assets")
 
+configure_file(
+    ${PROJECT_SOURCE_DIR}/systemd/clack.service.in
+    ${PROJECT_BINARY_DIR}/clack.service
+    @ONLY)
+
+install(FILES ${PROJECT_BINARY_DIR}/clack.service
+    DESTINATION /lib/systemd/user)
+
 install(TARGETS clack
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
