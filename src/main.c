@@ -29,7 +29,7 @@ main(void)
     }
 
     audio_t mouse_audio = {0};
-    if (!audio_init(&mouse_audio, "mouses/asmr_mouse")) {
+    if (!audio_init(&mouse_audio, "mouses/gpro_red_switches")) {
         printf("error init mouse audio\n");
         return 1;
     }

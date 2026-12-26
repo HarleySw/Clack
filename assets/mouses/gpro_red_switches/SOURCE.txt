@@ -1,8 +1,6 @@
-Pack: a mouse soundpack that uses literally G pro red switches from gateron (Mechvibes)
+Name:   a mouse soundpack that uses literally G pro red switches from gateron
 Author: Zen Zen
-Pack URL: https://mechvibes.com/sound-packs/a-mouse-soundpack-that-uses-literally-g-pro-red-switches-from-gateron
-License: CC BY 4.0
-https://creativecommons.org/licenses/by/4.0/
-
-1.wav = left click, 2.wav = right click, 3.wav = middle click
-Converted from the pack's 2.mp3 / 1.mp3 / 3.mp3 to 16-bit 48 kHz stereo WAV.
+Source: Mechvibes soundpack (id: mv-cc573d02db9a44009d3287087fb701be)
+Files:  1.mp3 -> 1.wav (MouseRight)
+        2.mp3 -> 2.wav (MouseLeft)
+Converted to 16-bit 48 kHz stereo WAV.
