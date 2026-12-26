@@ -1,0 +1,8 @@
+Pack: ASMR MOUSE (Mechvibes)
+Author: Angel Lozano
+Pack URL: https://mechvibes.com/sound-packs/asmr-keyboard
+License: CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1.wav = left click, 2.wav = right click
+Extracted from the pack's audio.ogg using config.json timings, converted to 16-bit 48 kHz stereo WAV, peak-normalized to 50%.

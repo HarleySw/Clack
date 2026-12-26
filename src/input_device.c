@@ -1,3 +1,5 @@
+#include "input_device.h"
+
 #include <dirent.h>
 #include <fcntl.h>
 #include <linux/input-event-codes.h>
@@ -7,9 +9,8 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-#include "keyboard.h"
-
-static int is_keyboard(int fd)
+static int
+is_keyboard(int fd)
 {
     unsigned long evbits[NBITS(EV_CNT)];
     unsigned long keybits[NBITS(KEY_CNT)];
@@ -29,7 +30,29 @@ static int is_keyboard(int fd)
            TEST_BIT(KEY_Z, keybits) && TEST_BIT(KEY_SPACE, keybits) && TEST_BIT(KEY_ENTER, keybits);
 }
 
-int find_keyboards(keyboard_list_t *out)
+static int
+is_mouse(int fd)
+{
+    unsigned long evbits[NBITS(EV_CNT)];
+    unsigned long keybits[NBITS(KEY_CNT)];
+
+    if (ioctl(fd, EVIOCGBIT(0, sizeof evbits), evbits) < 0) {
+        return 0;
+    }
+
+    if (!TEST_BIT(EV_KEY, evbits)) {
+        return 0;
+    }
+
+    if (ioctl(fd, EVIOCGBIT(EV_KEY, sizeof keybits), keybits) < 0) {
+        return 0;
+    }
+
+    return TEST_BIT(BTN_LEFT, keybits) && TEST_BIT(BTN_RIGHT, keybits);
+}
+
+int
+find_input_devices(input_device_list_t *out)
 {
     DIR *dir = opendir("/dev/input");
     if (dir == NULL) {
@@ -47,20 +70,28 @@ int find_keyboards(keyboard_list_t *out)
         }
 
         snprintf(path, sizeof path, "/dev/input/%s", entry->d_name);
-        int fd = open(path, O_RDONLY);
+        int fd = open(path, O_RDONLY | O_NONBLOCK);
         if (fd < 0) {
             continue;
         }
 
+        input_device_type_t type;
+
         if (is_keyboard(fd)) {
-            char name[64] = "Unknown";
-            ioctl(fd, EVIOCGNAME(sizeof name), name);
-            snprintf(out->list[count].path, sizeof out->list[count].path, "%s", path);
-            snprintf(out->list[count].name, sizeof out->list[count].name, "%s", name);
-            out->list[count++].fd = fd;
+            type = INPUT_DEVICE_KEYBOARD;
+        } else if (is_mouse(fd)) {
+            type = INPUT_DEVICE_MOUSE;
         } else {
             close(fd);
+            continue;
         }
+
+        char name[64] = "Unknown";
+        ioctl(fd, EVIOCGNAME(sizeof name), name);
+        snprintf(out->list[count].path, sizeof out->list[count].path, "%s", path);
+        snprintf(out->list[count].name, sizeof out->list[count].name, "%s", name);
+        out->list[count].type = type;
+        out->list[count++].fd = fd;
     }
 
     closedir(dir);
@@ -69,11 +100,12 @@ int find_keyboards(keyboard_list_t *out)
     return count;
 }
 
-void free_keyboard_list(keyboard_list_t *kb_list)
+void
+free_input_device_list(input_device_list_t *out)
 {
-    if (kb_list == NULL)
+    if (out == NULL)
         return;
-    for (int i = 0; i < kb_list->count; i++) {
-        close(kb_list->list[i].fd);
+    for (int i = 0; i < out->count; i++) {
+        close(out->list[i].fd);
     }
 }

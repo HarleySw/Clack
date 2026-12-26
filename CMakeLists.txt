@@ -12,7 +12,7 @@ find_package(Threads REQUIRED)
 add_executable(clack
   src/main.c
   src/audio.c
-  src/keyboard.c)
+  src/input_device.c)
 
 target_include_directories(clack
   PRIVATE

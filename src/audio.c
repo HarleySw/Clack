@@ -10,7 +10,8 @@
 
 #include "audio.h"
 
-static const char *get_assets_dir(void)
+static const char *
+get_assets_dir(void)
 {
     const char *env_dir = getenv("CLACK_DATA_DIR");
     if (env_dir && access(env_dir, F_OK) == 0) {
@@ -24,13 +25,15 @@ static const char *get_assets_dir(void)
     return CLACK_DATA_DIR;
 }
 
-static int has_wav_ext(const char *file_name)
+static int
+has_wav_ext(const char *file_name)
 {
     const char *dot = strrchr(file_name, '.');
     return dot != NULL && strcmp(dot, ".wav") == 0;
 }
 
-int sound_pool_init(sound_pool_t *pool, ma_engine *engine, const char *path)
+int
+sound_pool_init(sound_pool_t *pool, ma_engine *engine, const char *path)
 {
     if (pool == NULL || path == NULL) {
         return 0;
@@ -54,7 +57,8 @@ int sound_pool_init(sound_pool_t *pool, ma_engine *engine, const char *path)
     return 1;
 }
 
-void sound_pool_play(sound_pool_t *pool)
+void
+sound_pool_play(sound_pool_t *pool)
 {
     ma_sound *s = &pool->sounds[pool->next];
     pool->next = (pool->next + 1) % SOUND_POOL_SIZE;
@@ -63,14 +67,16 @@ void sound_pool_play(sound_pool_t *pool)
     ma_sound_start(s);
 }
 
-void sound_pool_uninit(sound_pool_t *pool)
+void
+sound_pool_uninit(sound_pool_t *pool)
 {
     for (int i = 0; i < SOUND_POOL_SIZE; i++) {
         ma_sound_uninit(&pool->sounds[i]);
     }
 }
 
-void audio_uninit(audio_t *audio)
+void
+audio_uninit(audio_t *audio)
 {
     for (int i = 0; i < audio->count; i++) {
         sound_pool_uninit(&audio->pools[i]);
@@ -78,7 +84,8 @@ void audio_uninit(audio_t *audio)
     ma_engine_uninit(&audio->engine);
 }
 
-int audio_init(audio_t *audio, const char *sound_name)
+int
+audio_init(audio_t *audio, const char *sound_name)
 {
     if (!audio || !sound_name) {
         return 0;
@@ -87,7 +94,7 @@ int audio_init(audio_t *audio, const char *sound_name)
     if (ma_engine_init(NULL, &audio->engine) != MA_SUCCESS) {
         return 0;
     }
-    ma_engine_set_volume(&audio->engine, 1.0f);
+    ma_engine_set_volume(&audio->engine, 1.5f);
 
     audio->count = 0;
     audio->last_idx = -1;
@@ -131,7 +138,8 @@ int audio_init(audio_t *audio, const char *sound_name)
     return 1;
 }
 
-void audio_random_play(audio_t *audio)
+void
+audio_random_play(audio_t *audio)
 {
     if (!audio) {
         return;

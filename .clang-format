@@ -26,3 +26,6 @@ SortIncludes: true
 # 8. Cho phép viết hàm/if ngắn trên 1 dòng
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
+
+# 9. Kiểu dữ liệu trả về của hàm ở 1 dòng riêng
+BreakAfterReturnType: AllDefinitions

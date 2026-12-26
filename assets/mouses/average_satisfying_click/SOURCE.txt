@@ -1,0 +1,8 @@
+Pack: Average "Satisfying" Click (Mechvibes)
+Author: for websim
+Pack URL: https://mechvibes.com/sound-packs/average-satisfying-click
+License: CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1.wav = left press, 2.wav = left release
+Extracted from the pack's audio.mp3 using config.json timings, converted to 16-bit 48 kHz stereo WAV, peak-normalized to 50%.
